@@ -2,23 +2,28 @@
 
 A lightweight, self-hosted infrastructure for on-demand, autoscaling GitHub Actions runners powered by Kubernetes and Actions Runner Controller.
 
-## Start
+## Quick start
+
+Requirements: `k3d`, `kubectl`, and Helm.
+
+Install a GitHub App on the repository or organization that will use the
+runners, then configure it in `.env`:
 
 ```sh
 cp .env.example .env
 ```
 
-Fill in the GitHub App ID, installation ID, and repository or organization URL
-in `.env`. Generate the private key value with:
+Set the GitHub URL, App ID, installation ID, and Base64 PEM private key. Encode
+the key with:
 
 ```sh
-printf 'GITHUB_APP_PRIVATE_KEY_BASE64=%s\n' "$(base64 < private-key.pem | tr -d '\n')"
+base64 < private-key.pem | tr -d '\n'
 ```
 
-Paste the output into `.env`, then run:
+Start with `make up`; remove the local cluster with `make down`. Workflows use
+the runner label `fleetyard`.
 
-```sh
-make up
-```
+## Resources
 
-Run `make down` to delete the local cluster.
+- [ARC runner scale sets](https://docs.github.com/en/actions/how-tos/manage-runners/use-actions-runner-controller/deploy-runner-scale-sets)
+- [Actions Runner Controller](https://github.com/actions/actions-runner-controller)
