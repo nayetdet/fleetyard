@@ -10,7 +10,12 @@ endif
 .PHONY: up down reset
 
 up:
-	k3d cluster create fleetyard
+	@if ! k3d cluster list fleetyard --no-headers | grep -q .; then \
+		k3d cluster create fleetyard; \
+	elif ! k3d cluster list fleetyard -o json | grep -q '"Status":"running"'; then \
+		k3d cluster start fleetyard; \
+	fi
+	kubectl config use-context k3d-fleetyard
 	kubectl create namespace fleetyard --dry-run=client -o yaml | kubectl apply -f -
 	kubectl create secret generic fleetyard-github \
 		--namespace fleetyard \
