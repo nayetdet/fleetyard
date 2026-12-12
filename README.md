@@ -48,8 +48,8 @@ Paste the output into `GITHUB_APP_PRIVATE_KEY_BASE64` in `.env`.
 make up
 ```
 
-Workflows select the runner set with `runs-on: fleetyard`. Delete the local
-cluster with `make down`.
+Workflows can target the scale set by name with `runs-on: fleetyard` or by its
+`self-hosted` label. Delete the local cluster with `make down`.
 
 ## Resources
 

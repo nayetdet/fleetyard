@@ -10,5 +10,7 @@ runners:
   githubConfigUrl: ""
   githubConfigSecret: fleetyard-github
   runnerScaleSetName: fleetyard
+  scaleSetLabels:
+    - self-hosted
   minRunners: 0
   maxRunners: 3
