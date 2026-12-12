@@ -1,0 +1,14 @@
+apiVersion: v2
+name: fleetyard
+description: A lightweight, self-hosted infrastructure for on-demand, autoscaling GitHub Actions runners powered by Kubernetes and Actions Runner Controller.
+type: application
+version: 0.1.0
+dependencies:
+  - name: gha-runner-scale-set-controller
+    alias: controller
+    version: 0.15.0
+    repository: oci://ghcr.io/actions/actions-runner-controller-charts
+  - name: gha-runner-scale-set
+    alias: runners
+    version: 0.15.0
+    repository: oci://ghcr.io/actions/actions-runner-controller-charts

@@ -1,0 +1,14 @@
+controller:
+  nameOverride: controller
+  serviceAccount:
+    name: &controllerServiceAccount fleetyard-controller
+
+runners:
+  controllerServiceAccount:
+    namespace: fleetyard
+    name: *controllerServiceAccount
+  githubConfigUrl: ""
+  githubConfigSecret: fleetyard-github
+  runnerScaleSetName: fleetyard
+  minRunners: 0
+  maxRunners: 3
